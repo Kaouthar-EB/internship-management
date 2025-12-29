@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion des Stages - API Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        #result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            border: 2px solid #dc3545;
+            color: #721c24;
+        }
+
+        .api-list {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .api-list h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+        }
+
+        .api-list ul {
+            list-style: none;
+        }
+
+        .api-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .api-list code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 Système de Gestion des Stages</h1>
+            <p>API RESTful - JEE/Hibernate/MySQL</p>
+        </header>
+
+        <div class="content">
+            <h2>📝 Créer un Étudiant</h2>
+            <form id="studentForm">
+                <div class="form-group">
+                    <label for="firstName">Prénom</label>
+                    <input type="text" id="firstName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Nom</label>
+                    <input type="text" id="lastName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="promotion">Promotion</label>
+                    <input type="text" id="promotion" placeholder="Ex: 3A Big Data 2025" required>
+                </div>
+
+                <button type="submit">✅ Créer l'Étudiant</button>
+            </form>
+
+            <div id="result"></div>
+
+            <div class="api-list">
+                <h3>🌐 Endpoints API Disponibles</h3>
+                <ul>
+                    <li><code>GET /api/students</code> - Liste tous les étudiants</li>
+                    <li><code>POST /api/students</code> - Créer un étudiant</li>
+                    <li><code>GET /api/students/{id}</code> - Détails d'un étudiant</li>
+                    <li><code>PUT /api/students/{id}</code> - Modifier un étudiant</li>
+                    <li><code>DELETE /api/students/{id}</code> - Supprimer un étudiant</li>
+                </ul>
+
+                <ul style="margin-top: 15px;">
+                    <li><code>GET /api/companies</code> - Liste toutes les entreprises</li>
+                    <li><code>POST /api/companies</code> - Créer une entreprise</li>
+                    <li><code>GET /api/companies/{id}</code> - Détails d'une entreprise</li>
+                </ul>
+
+                <ul style="margin-top: 15px;">
+                    <li><code>GET /api/internships</code> - Liste tous les stages</li>
+                    <li><code>POST /api/internships?studentId=X&companyId=Y</code> - Créer un stage</li>
+                    <li><code>GET /api/internships/student/{studentId}</code> - Stages d'un étudiant</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('studentForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const student = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                promotion: document.getElementById('promotion').value
+            };
+
+            const resultDiv = document.getElementById('result');
+            
+            try {
+                const response = await fetch('/internship-management/api/students', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(student)
+                });
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.className = 'success';
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <h3>✅ Succès !</h3>
+                        <p><strong>Étudiant créé :</strong></p>
+                        <p>ID: ${data.id}</p>
+                        <p>Nom complet: ${data.firstName} ${data.lastName}</p>
+                        <p>Email: ${data.email}</p>
+                        <p>Promotion: ${data.promotion}</p>
+                    `;
+                    document.getElementById('studentForm').reset();
+                } else {
+                    resultDiv.className = 'error';
+                    resultDiv.style.display = 'block';
+                    resultDiv.innerHTML = `
+                        <h3>❌ Erreur</h3>
+                        <p>${data.message || 'Une erreur est survenue'}</p>
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'error';
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `
+                    <h3>❌ Erreur Réseau</h3>
+                    <p>${error.message}</p>
+                    <p>Vérifiez que le serveur est démarré.</p>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>
